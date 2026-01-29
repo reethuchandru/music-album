@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Album Website</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #fff;
+    text-align: center;
+    background: linear-gradient(-45deg, #1db954, #121212, #6a11cb, #2575fc);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+header {
+    padding: 30px 10px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+}
+
+/* Album Grid */
+.album-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px 10px;
+}
+
+/* Album Card */
+.album-card {
+    width: 220px;
+}
+
+/* Flip Card */
+.flip-card {
+    width: 220px;
+    height: 260px;
+    perspective: 1000px;
+}
+
+.flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+}
+
+/* Front */
+.flip-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.song-title {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.7);
+    padding: 8px;
+    font-weight: bold;
+}
+
+/* Back */
+.flip-back {
+    background: rgba(0,0,0,0.85);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 15px;
+    gap: 8px;
+    font-size: 14px;
+}
+
+/* Play Button */
+.play-btn {
+    margin-top: 12px;
+    background: #1db954;
+    border: none;
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.play-btn:hover {
+    background: #17a34a;
+    transform: scale(1.1);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎧 My Music Albums</h1>
+    <p>Hover Play • Flip for Details</p>
+</header>
+
+<div class="album-container">
+
+<!-- 1 -->
+<div class="album-card">
+<div class="flip-card" data-audio="yetu_pone.mp3">
+<div class="flip-inner">
+<div class="flip-front">
+<img src="album1.jpg">
+<div class="song-title">Yetu Pone</div>
+</div>
+<div class="flip-back">
+<div><b>Language:</b> Telugu</div>
+<div><b>Movie:</b> Dear Comrade</div>
+<div><b>Artist:</b> Kaala Bhairava</div>
+</div>
+</div>
+</div>
+<button class="play-btn">▶ Play</button>
+</div>
+
+<!-- 2 -->
+<div class="album-card">
+<div class="flip-card" data-audio="raatan_lambiyan.mp3">
+<div class="flip-inner">
+<div class="flip-front">
+<img src="album2.jpg">
+<div class="song-title">Raatan Lambiyan</div>
+</div>
+<div class="flip-back">
+<div><b>Language:</b> Hindi</div>
+<div><b>Movie:</b> Shershaah</div>
+<div><b>Artist:</b> Tanishk Bagchi</div>
+</div>
+</div>
+</div>
+<button class="play-btn">▶ Play</button>
+</div>
+
+<!-- 3 -->
+<div class="album-card">
+<div class="flip-card" data-audio="monna_kanipinchevu.mp3">
+<div class="flip-inner">
+<div class="flip-front">
+<img src="album3.jpg">
+<div class="song-title">Monna Kanipinchevu</div>
+</div>
+<div class="flip-back">
+<div><b>Language:</b> Telugu</div>
+<div><b>Movie:</b> Surya S/o Krishnan</div>
+<div><b>Artist:</b> Harris Jayaraj</div>
+</div>
+</div>
+</div>
+<button class="play-btn">▶ Play</button>
+</div>
+
+<!-- 4 -->
+<div class="album-card">
+<div class="flip-card" data-audio="adi_penne.mp3">
+<div class="flip-inner">
+<div class="flip-front">
+<img src="album4.jpg">
+<div class="song-title">Adi Penne</div>
+</div>
+<div class="flip-back">
+<div><b>Language:</b> Tamil</div>
+<div><b>Artist:</b> Stephen Zechariah</div>
+</div>
+</div>
+</div>
+<button class="play-btn">▶ Play</button>
+</div>
+
+<!-- 5 -->
+<div class="album-card">
+<div class="flip-card" data-audio="oy_oy.mp3">
+<div class="flip-inner">
+<div class="flip-front">
+<img src="album5.jpg">
+<div class="song-title">Oy..oy..</div>
+</div>
+<div class="flip-back">
+<div><b>Language:</b> Telugu</div>
+<div><b>Movie:</b> Oye</div>
+<div><b>Artist:</b>Siddharth</div>
+</div>
+</div>
+</div>
+<button class="play-btn">▶ Play</button>
+</div>
+
+<!-- 6 -->
+<div class="album-card">
+<div class="flip-card" data-audio="kesariya.mp3">
+<div class="flip-inner">
+<div class="flip-front">
+<img src="album6.jpg">
+<div class="song-title">Kesariya</div>
+</div>
+<div class="flip-back">
+<div><b>Language:</b> Hindi</div>
+<div><b>Movie:</b> Brahmāstra</div>
+<div><b>Artist:</b> Arijit Singh</div>
+</div>
+</div>
+</div>
+<button class="play-btn">▶ Play</button>
+</div>
+
+<!-- 7 -->
+<div class="album-card">
+<div class="flip-card" data-audio="pachtaoge.mp3">
+<div class="flip-inner">
+<div class="flip-front">
+<img src="album7.jpg">
+<div class="song-title">Panchtaoge</div>
+</div>
+<div class="flip-back">
+<div><b>Language:</b> Hindi</div>
+<div><b>Movie:</b>Jaani Ve</div>
+<div><b>Artist:</b> Arijit Singh</div>
+</div>
+</div>
+</div>
+<button class="play-btn">▶ Play</button>
+</div>
+
+<!-- 8 -->
+<div class="album-card">
+<div class="flip-card" data-audio="megham_karukatha.mp3">
+<div class="flip-inner">
+<div class="flip-front">
+<img src="album8.jpg">
+<div class="song-title">Megham Karukatha</div>
+</div>
+<div class="flip-back">
+<div><b>Language:</b> Tamil</div>
+<div><b>Movie:</b>Thiru </div>
+<div><b>Artist:</b> Dhanush</div>
+</div>
+</div>
+</div>
+<button class="play-btn">▶ Play</button>
+</div>
+
+</div>
+
+<audio id="player"></audio>
+
+<script>
+const player = document.getElementById("player");
+let currentAudio = "";
+
+document.querySelectorAll(".album-card").forEach(card => {
+    const btn = card.querySelector(".play-btn");
+    const flip = card.querySelector(".flip-card");
+
+    btn.addEventListener("mouseenter", () => {
+        const audio = flip.dataset.audio;
+        if (currentAudio !== audio) {
+            player.src = audio;
+            player.play();
+            currentAudio = audio;
+        }
+    });
+
+    btn.addEventListener("mouseleave", () => {
+        player.pause();
+    });
+});
+</script>
+
+</body>
+</html>
